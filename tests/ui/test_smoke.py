@@ -63,11 +63,11 @@ def test_contact_empty_form_shows_required_errors(page):
 def test_contact_without_subject_shows_error(page):
     """Goal: verify submitting a contact form without a subject is rejected.
     Precondition: all other contact fields are valid.
-    Expected: a validation error is displayed."""
+    Expected: 'Subject is required' is displayed."""
     contact = ContactPage(page).open()
     contact.first_name.fill("QA")
     contact.last_name.fill("Bot")
     contact.email.fill("qa@example.com")
     contact.message.fill("Question about an order")
     contact.submit()
-    expect(contact.errors.first).to_be_visible()
+    expect(contact.errors.filter(has_text="Subject is required")).to_have_text("Subject is required")
