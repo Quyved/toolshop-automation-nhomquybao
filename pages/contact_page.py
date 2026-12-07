@@ -15,6 +15,14 @@ class ContactPage(BasePage):
         self.submit_button = page.get_by_test_id("contact-submit")
         self.success = page.get_by_role("alert")
         self.errors = page.locator("[data-test$='-error']")
+        self.attachment_error = page.get_by_test_id("attachment-error")
+
+    def write_message(self, subject: str, message: str):
+        self.subject.focus()
+        self.subject.select_option(subject)
+        self.subject.press("Tab")
+        self.message.fill(message)
+        return self
 
     def fill_form(self, first: str, last: str, email: str, subject: str, message: str):
         self.first_name.fill(first)

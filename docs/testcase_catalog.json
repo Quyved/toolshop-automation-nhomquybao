@@ -1,0 +1,250 @@
+[
+  [
+    "UI-01",
+    "Danh sách / tìm kiếm",
+    "test_search_keyword_pliers_shows_matching_products",
+    "Mở trang chủ → nhập pliers → Search",
+    "pliers",
+    "Có kết quả; mọi tên chứa pliers"
+  ],
+  [
+    "UI-02",
+    "Giỏ hàng",
+    "test_cart_add_claw_hammer_quantity_three_updates_badge",
+    "Đăng nhập tài khoản nhóm → tìm Claw Hammer → thêm 3",
+    "Claw Hammer, 3",
+    "Thông báo thêm thành công; badge = 3"
+  ],
+  [
+    "UI-03",
+    "Xác thực",
+    "test_login_nonexistent_email_shows_invalid_error",
+    "Mở Login → nhập email không tồn tại → Login",
+    "nobody-here@example.com",
+    "Invalid email or password; vẫn ở Login"
+  ],
+  [
+    "UI-04",
+    "Liên hệ",
+    "test_contact_empty_form_shows_required_errors",
+    "Mở Contact → gửi form trống",
+    "Trống",
+    "Báo đúng Subject is required và Message is required"
+  ],
+  [
+    "UI-05",
+    "Liên hệ",
+    "test_contact_without_subject_shows_error",
+    "Điền các ô khác, bỏ subject → Submit",
+    "Không chọn subject",
+    "Báo đúng Subject is required"
+  ],
+  [
+    "UI-06",
+    "Tìm kiếm",
+    "test_search_unknown_keyword_shows_no_results_message",
+    "Tìm từ khóa không có sản phẩm",
+    "zzz-no-such-tool",
+    "Có thông báo không tìm thấy; 0 thẻ sản phẩm"
+  ],
+  [
+    "UI-07",
+    "Sắp xếp",
+    "test_sort_by_price_orders_products",
+    "Mở catalog → chọn thứ tự giá",
+    "price,asc / price,desc",
+    "Giá đúng thứ tự; 2 bộ dữ liệu"
+  ],
+  [
+    "UI-08",
+    "Bộ lọc",
+    "test_filter_category_hammer_shows_matching_products",
+    "Chọn checkbox Hammer",
+    "Hammer",
+    "Có kết quả; mọi tên chứa hammer"
+  ],
+  [
+    "UI-09",
+    "Chi tiết",
+    "test_product_detail_shows_name_and_price",
+    "Tìm Thor Hammer → mở chi tiết",
+    "Thor Hammer",
+    "Đúng tên; giá dương"
+  ],
+  [
+    "UI-10",
+    "Giỏ hàng",
+    "test_cart_line_price_equals_unit_price_times_quantity",
+    "Tài khoản nhóm → thêm 2 Combination Pliers → giỏ",
+    "Combination Pliers, 2",
+    "Thành tiền = đơn giá × 2; tổng = tổng các dòng"
+  ],
+  [
+    "UI-11",
+    "Điều hướng",
+    "test_navigation_home_from_contact_returns_catalog",
+    "Mở Contact → nhấn Home",
+    "Không",
+    "Quay về danh sách sản phẩm"
+  ],
+  [
+    "UI-12",
+    "Xác thực",
+    "test_login_empty_form_shows_required_errors",
+    "Mở Login → gửi form trống",
+    "Trống",
+    "Đúng lỗi Email is required và Password is required"
+  ],
+  [
+    "UI-13",
+    "Tài khoản",
+    "test_account_page_logged_in_shows_user_menu",
+    "Khôi phục storage state → mở Account",
+    "Tài khoản QA Bot của nhóm",
+    "My account; menu có đúng tên QA Bot"
+  ],
+  [
+    "UI-14",
+    "Route: chặn ảnh",
+    "test_home_without_images_still_lists_products",
+    "Đăng ký page.route chặn ảnh → mở catalog",
+    "Đuôi ảnh png/jpg/webp/avif/svg",
+    "Có request bị chặn; tên sản phẩm vẫn hiển thị"
+  ],
+  [
+    "UI-15",
+    "Route: giả lập rỗng",
+    "test_home_with_empty_product_list_shows_no_results",
+    "Mock phản hồi danh sách data=[] → mở catalog",
+    "EMPTY_PAGE",
+    "Hiện thông báo không tìm thấy; 0 sản phẩm"
+  ],
+  [
+    "UI-16",
+    "Route: lỗi 500",
+    "test_home_when_product_api_fails_page_stays_usable",
+    "Mock danh sách HTTP 500 → mở catalog",
+    "HTTP 500",
+    "Không có sản phẩm; ô tìm kiếm vẫn nhập được"
+  ],
+  [
+    "UI-17",
+    "Route: sửa dữ liệu",
+    "test_home_renders_price_from_api_response",
+    "Fetch phản hồi thật → thay giá đầu → fulfill",
+    "999.99",
+    "UI hiển thị $999.99"
+  ],
+  [
+    "UI-18",
+    "Xác thực token",
+    "test_account_page_with_token_injected_skips_login_form",
+    "API login tài khoản nhóm → nạp token đúng storage → Account",
+    "Bearer token",
+    "Account mở; menu hiển thị QA Bot"
+  ],
+  [
+    "UI-19",
+    "Thanh trượt giá",
+    "test_price_slider_lower_maximum_limits_visible_prices",
+    "Kéo thumb tối đa sang trái → chờ API → đọc giá",
+    "Giới hạn đọc từ aria-valuenow",
+    "Giới hạn giảm; mọi giá nằm trong khoảng mới"
+  ],
+  [
+    "UI-20",
+    "Tải tệp",
+    "test_contact_upload_empty_text_file_sends_message",
+    "Tài khoản nhóm → Contact → chọn subject → đính kèm → gửi",
+    "empty.txt, 0 byte",
+    "Có xác nhận và request attach-file thành công"
+  ],
+  [
+    "UI-21",
+    "Tab mới",
+    "test_footer_github_link_opens_separate_tab",
+    "Mở catalog → click GitHub ở footer",
+    "Link có sẵn trên UI",
+    "Tab GitHub riêng mở; trang gốc vẫn nhập được"
+  ],
+  [
+    "API-01",
+    "Health",
+    "test_status_available_returns_toolshop_metadata",
+    "GET /status",
+    "Không",
+    "HTTP 200; JSON object có version kiểu chuỗi"
+  ],
+  [
+    "API-02",
+    "Đăng nhập",
+    "test_login_owned_account_returns_bearer_token",
+    "POST /users/login",
+    "Email/mật khẩu ngẫu nhiên của nhóm",
+    "2xx; access_token không rỗng; token_type=bearer"
+  ],
+  [
+    "API-03",
+    "Schema sản phẩm",
+    "test_products_first_page_has_pagination_and_product_shape",
+    "GET /products?page=1",
+    "page=1",
+    "Có pagination; id str/int, name str, price số dương"
+  ],
+  [
+    "API-04",
+    "Tìm kiếm theo JSON",
+    "test_search_api_returns_only_matching_names",
+    "Đọc data/search_keywords.json → GET /products/search",
+    "pliers, hammer, saw, wrench",
+    "Có kết quả; mọi tên khớp từ khóa; 4 bộ dữ liệu"
+  ],
+  [
+    "API-05",
+    "Lỗi 4xx",
+    "test_protected_or_missing_resource_returns_4xx",
+    "GET endpoint không quyền / không tồn tại",
+    "/users/me; /products/does-not-exist",
+    "401 và 404; 2 bộ dữ liệu"
+  ],
+  [
+    "API-06",
+    "Validation đăng ký",
+    "test_register_empty_body_returns_422_with_field_errors",
+    "POST /users/register với body rỗng",
+    "{}",
+    "422; có lỗi email và password"
+  ],
+  [
+    "API-07",
+    "Chính sách mật khẩu",
+    "test_register_leaked_password_is_rejected",
+    "Đăng ký email riêng với mật khẩu thuộc dữ liệu rò rỉ",
+    "Welcome01! (negative test)",
+    "422; lỗi password; không dùng tài khoản mẫu"
+  ],
+  [
+    "API-08",
+    "Token / hồ sơ",
+    "test_users_me_with_token_returns_own_profile",
+    "GET /users/me kèm Authorization",
+    "Bearer token của tài khoản nhóm",
+    "200; email đúng tài khoản đã đăng ký"
+  ],
+  [
+    "API-09",
+    "Dữ liệu nhạy cảm",
+    "test_register_response_does_not_expose_password",
+    "POST /users/register với dữ liệu hợp lệ mới",
+    "Email và mật khẩu ngẫu nhiên",
+    "201; JSON không chứa key password"
+  ],
+  [
+    "BDD-01",
+    "Luồng tìm kiếm → giỏ",
+    "test_cart_calculates_line_price_and_total_for_a_searched_product",
+    "Given catalog → tìm → chi tiết → thêm → xem giỏ → kiểm tra",
+    "pliers/Combination Pliers/1; hammer/Claw Hammer/3",
+    "Đúng tên, số lượng, thành tiền và tổng; 2 Examples"
+  ]
+]

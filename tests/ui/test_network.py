@@ -1,5 +1,6 @@
 """Sprint 2 - Network interception, route mocking, and API + UI integration."""
 import json
+import os
 import re
 
 import pytest
@@ -84,7 +85,11 @@ def test_account_page_with_token_injected_skips_login_form(page, auth_token):
     """Goal: use API-generated auth token to seed browser localStorage and bypass login form.
     Precondition: valid token generated via auth_token fixture.
     Expected: AccountPage opens directly with title 'My account' and user menu displays 'QA Bot'."""
-    page.add_init_script(f"window.localStorage.setItem('auth-token', {json.dumps(auth_token)})")
+    storage = os.getenv("TOKEN_STORAGE", "localStorage")
+    if storage not in {"localStorage", "sessionStorage"}:
+        raise ValueError("Unsupported TOKEN_STORAGE")
+    key = os.getenv("TOKEN_KEY", "auth-token")
+    page.add_init_script(f"window.{storage}.setItem({json.dumps(key)}, {json.dumps(auth_token)})")
     account = AccountPage(page).open()
     expect(account.title).to_have_text("My account")
     expect(account.nav_menu).to_contain_text("QA Bot")

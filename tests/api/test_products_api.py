@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+from playwright.sync_api import expect
 
 KEYWORDS = json.loads((Path(__file__).parents[2] / "data" / "search_keywords.json").read_text(encoding="utf-8"))
 
@@ -13,7 +14,8 @@ def test_products_first_page_has_pagination_and_product_shape(api):
     Precondition: none.
     Expected: pagination keys present, data length between 1 and per_page, every product has valid shape."""
     response = api.get("/products", params={"page": 1})
-    assert response.status == 200, response.text()
+    expect(response).to_be_ok()
+    assert response.status == 200
     body = response.json()
     for key in ("current_page", "data", "per_page", "total", "last_page"):
         assert key in body, f"missing key {key}"
@@ -31,7 +33,8 @@ def test_search_api_returns_only_matching_names(api, case):
     Precondition: search keywords in data/search_keywords.json.
     Expected: at least one result and every name contains the keyword."""
     response = api.get("/products/search", params={"q": case["keyword"]})
-    assert response.status == 200, response.text()
+    expect(response).to_be_ok()
+    assert response.status == 200
     names = [p["name"] for p in response.json()["data"]]
     assert names, f"no results for {case['keyword']}"
     assert all(case["must_contain"] in n.lower() for n in names), names
@@ -44,4 +47,5 @@ def test_protected_or_missing_resource_returns_4xx(api, path, expected):
     Precondition: unauthenticated request.
     Expected: 401 for protected resource, 404 for missing resource."""
     response = api.get(path)
+    expect(response).not_to_be_ok()
     assert response.status == expected, response.text()
