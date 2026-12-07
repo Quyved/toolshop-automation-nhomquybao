@@ -12,7 +12,7 @@ Nhóm em chạy cùng 37 ca trên PROD và BUGGY. Không thay test/assertion gi�
 
 14 ca thất bại được gom thành **10 vấn đề**, không cộng số lượng test đỏ thành số lỗi. Thời điểm, thời lượng và dấu vân tay mã nguồn nằm trong VALIDATION.md. Bằng chứng mới là file thực tế trong gói bàn giao; không trỏ tới một lượt CI chưa chạy.
 
-Với ảnh: mở liên kết trong từng mục. Với trace: đường dẫn bên dưới tính từ thư mục `ket-qua-kiem-thu/` cạnh thư mục project trong bản bàn giao; dùng `python -m playwright show-trace <đường-dẫn>`. Gói ZIP giữ cấu trúc này. Khi đưa bản mới lên GitHub, workflow sẽ sinh trace trong artifact `report-buggy`; cần liên kết thêm artifact theo run mới.
+Với ảnh: mở liên kết trong từng mục. Với trace: đường dẫn bên dưới tính từ thư mục `ket-qua-kiem-thu/` cạnh thư mục project trong bản bàn giao; dùng `python -m playwright show-trace <đường-dẫn>`. Gói ZIP giữ cấu trúc này. Bằng chứng CI mới đã có trong [artifact report-buggy](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390/artifacts/16067940770) của [run 47836004390](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390); trong ZIP mở thư mục test tương ứng và trace của lần đầu hoặc retry.
 
 ## Danh sách lỗi
 
@@ -249,3 +249,10 @@ API không có màn hình UI; trace đã được mở file ZIP kiểm tra có r
 - Firefox local không khởi động được trong Windows sandbox (nsIWindowsRegKey.create, exit 3221225477): lỗi môi trường thực thi, không kết luận Firefox phát hiện lỗi sản phẩm.
 
 Các giá cụ thể trong báo cáo là dữ liệu quan sát của lượt chạy, không phải hằng số dùng trong assertion. Chưa thực hiện suy đoán nguyên nhân ở tầng backend ngoài những gì trace và giao diện chứng minh.
+
+
+## Đối chiếu CI Docker mới
+
+[Run 47836004390](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390) trên commit nguồn `cf900bc7b5c4aa9dd9822882b0042e2dff61c721`: ba browser PROD đều 37 passed; BUGGY 22 passed, 15 failed, 15 rerun. [Artifact BUGGY](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390/artifacts/16067940770) đã upload thành công ngay cả khi test đỏ.
+
+Ca đỏ thêm so với site công khai là `test_footer_github_link_opens_separate_tab`: footer image BUGGY không có link GitHub. Phân loại ENV-CI-001, khác biệt phiên bản/môi trường, không tính thành lỗi sản phẩm mới. Không sửa assertion để làm ca này xanh; giữ nguyên suite theo đề.

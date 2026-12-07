@@ -11,7 +11,7 @@ Nhóm em xây dựng bộ kiểm thử bằng Python, Playwright và Pytest theo
 | Trần Thanh Quý | Framework, Page Object, smoke, API và UI chức năng | #1, #2 |
 | Cao Hoàng Phước Bảo | Network mocking, BDD, GitHub Actions, tài liệu | #3, #4, #5 |
 
-Tên thành viên được giữ theo README gốc. Chưa có MSSV/lớp trong thông tin cung cấp. Các thay đổi bổ sung ngày 07/12/2026 có AI hỗ trợ, được chuẩn bị trên nhánh `feature/complete-project-requirements`. Trạng thái PR/CI mới được ghi tại docs/GITHUB_CHECK.md.
+Tên thành viên được giữ theo README gốc. Chưa có MSSV/lớp trong thông tin cung cấp. Các thay đổi bổ sung ngày 07/12/2026 có AI hỗ trợ, được chuẩn bị trên nhánh `feature/complete-project-requirements`. PR mới: [#6](https://github.com/Quyved/toolshop-automation-nhomquybao/pull/6); trạng thái CI được ghi tại docs/GITHUB_CHECK.md.
 
 ## Cài đặt
 
@@ -125,10 +125,13 @@ CI dựng Toolshop riêng bằng Docker từ cấu hình mẫu `toolshop/`, trá
 
 Mỗi browser có artifact riêng, HTML self-contained luôn upload kể cả thất bại; lỗi UI có screenshot và trace, lỗi API có trace. Retention 7 ngày. Không commit report.html, test-results, .venv hay __pycache__. Không có yêu cầu nộp báo cáo Word/PDF riêng trong đề; sản phẩm chính là repository, README, báo cáo test và BUG_REPORT.
 
-Ảnh CI và Trace Viewer kế thừa từ repo, được giữ để tham khảo thao tác; không dùng để khẳng định CI đã chạy với các thay đổi local mới:
+[CI đã xác minh - run 47836004390](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390): Chromium, Firefox và WebKit đều **37 passed**; artifact upload thành công. Xem [CI_RESULTS.md](docs/CI_RESULTS.md) cho log, artifact và phân loại BUGGY Docker.
 
-![CI từ repository trước bản hoàn thiện local](docs/screenshots/ci-green.png)
-![Trace Viewer từ repository trước bản hoàn thiện local](docs/screenshots/trace-viewer.png)
+![Tóm tắt CI từ GitHub API và job logs thật](docs/screenshots/ci-summary-current.png)
+
+Ảnh CI là bản tóm tắt dữ liệu được dựng có ghi nguồn, không phải ảnh chụp giao diện GitHub. Bằng chứng gốc là run và artifact được liên kết.
+
+![Trace Viewer của lượt kiểm thử mới](docs/screenshots/trace-viewer-current.png)
 
 Kết quả kiểm chứng mới được ghi tại [VALIDATION.md](docs/VALIDATION.md). Thư mục kết quả bàn giao ngoài project chứa HTML/JUnit và trace; mở HTML để xem chi tiết từng ca. Theo dõi PR và workflow của nhánh hoàn thiện tại docs/GITHUB_CHECK.md; chỉ dùng ảnh CI mới khi lượt chạy đã hoàn tất.
 

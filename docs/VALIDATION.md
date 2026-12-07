@@ -26,13 +26,15 @@ Thư mục `ket-qua-kiem-thu/` nằm cạnh project trong bản bàn giao: HTML 
 ![PROD Chromium: báo cáo pytest-html mới](screenshots/prod-current.png)
 ![Trace Viewer: trace giỏ hàng của lượt BUGGY mới](screenshots/trace-viewer-current.png)
 
-## Giới hạn thực thi còn lại
+## Kiểm chứng bổ sung trên CI Ubuntu/Docker
 
-Firefox local bị chặn ở bước khởi động trong Windows sandbox: nsIWindowsRegKey.create, exit 3221225477. Log riêng đi kèm để phân biệt lỗi môi trường với test sản phẩm; không ghi Firefox passed.
+[CI run 47836004390](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390) đã chạy trên commit nguồn `cf900bc7b5c4aa9dd9822882b0042e2dff61c721`. Chromium 37 passed, Firefox 37 passed, WebKit 37 passed; cả bốn artifact được upload. Xem [CI_RESULTS.md](CI_RESULTS.md).
 
-Máy thực thi không có Docker CLI. Workflow Docker/Ubuntu của bản mới đang được chuẩn bị qua PR; xem GITHUB_CHECK.md để biết trạng thái mới nhất. Workflow giữ cấu hình ba browser từ repo mẫu; cần CI của PR mới để xác nhận đầy đủ. CI xanh cũ trong README thuộc commit 67ecbf1.
+Firefox local từng không khởi động được trong Windows sandbox, nhưng Firefox CI Ubuntu đã kiểm chứng xanh. Máy local không có Docker CLI; Docker đã được xác minh trên runner GitHub.
 
-Không tạo báo cáo Word/PDF riêng theo yêu cầu của người dùng. HTML test, BUG_REPORT và README là các tài liệu kỹ thuật nằm trong phạm vi đề.
+BUGGY Docker có 22 passed/15 failed/15 rerun. So với BUGGY công khai, ca footer mở tab mới thất bại thêm vì image cũ không có link GitHub; ghi là khác biệt môi trường, không cộng bug.
+
+Không tạo báo cáo Word/PDF riêng. HTML test, BUG_REPORT và README là tài liệu kỹ thuật theo đề.
 
 ## Hoàn thiện assertion API
 

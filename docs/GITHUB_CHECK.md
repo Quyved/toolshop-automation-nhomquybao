@@ -18,4 +18,12 @@ Kiểm tra chỉ đọc ngày 07/12/2026 qua GitHub REST API và lịch sử git
 
 Lượt CI được API trả về gần nhất: [run 46630103627](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/46630103627), conclusion=success, head=67ecbf1. Đây là CI của mã trên GitHub, **không phải CI của thay đổi local mới**.
 
-Nhánh hoàn thiện: `feature/complete-project-requirements`. Đã xác minh kết nối GitHub là tài khoản Quyved và có quyền push. PR/CI cho bản mới đang được chuẩn bị; chưa ghi nhận CI mới thành công. Các PR cũ và lịch sử main được giữ nguyên.
+Nhánh hoàn thiện: `feature/complete-project-requirements`.
+
+- Đã push commit nguồn `cf900bc7b5c4aa9dd9822882b0042e2dff61c721` qua kết nối GitHub của tài khoản Quyved.
+- Đã mở [PR #6](https://github.com/Quyved/toolshop-automation-nhomquybao/pull/6) vào main; PR vẫn mở để review, chưa tự merge.
+- [CI run 47836004390](https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390) đã completed/success: cả ba browser 37 passed; bốn artifact được upload.
+- BUGGY job failed đúng mục đích hồi quy; 15 ca đỏ gồm một khác biệt footer Docker, không cộng lỗi sản phẩm cho ca này.
+- [CI_RESULTS.md](CI_RESULTS.md) lưu số liệu và liên kết bằng chứng gốc. Lịch sử PR/commit cũ của nhóm không bị sửa.
+
+Các commit tài liệu tiếp theo cập nhật bằng chứng CI và checklist, không đổi suite/assertion đã được kiểm chứng. Trạng thái head PR được kiểm tra lại trước khi bàn giao.
