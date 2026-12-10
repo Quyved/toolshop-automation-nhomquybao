@@ -11,6 +11,7 @@ class BasePage:
     # PROD uses normal routes (/auth/login), BUGGY uses hash routes (/#/auth/login).
     # conftest.py sets this from the ROUTE_PREFIX environment variable.
     route_prefix = ""
+    user_menu_test_id = "nav-menu"
 
     def __init__(self, page: Page):
         self.page = page
@@ -19,7 +20,7 @@ class BasePage:
         self.nav_sign_in = page.get_by_test_id("nav-sign-in")
         self.nav_cart = page.get_by_test_id("nav-cart")
         self.cart_quantity = page.get_by_test_id("cart-quantity")
-        self.nav_menu = page.get_by_test_id("nav-menu")
+        self.nav_menu = page.get_by_test_id(self.user_menu_test_id)
         self.toast = page.get_by_role("alert")
 
     def open(self):

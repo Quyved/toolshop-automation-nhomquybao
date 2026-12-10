@@ -22,7 +22,10 @@ class HomePage(BasePage):
         self.sorting_completed = page.get_by_test_id("sorting_completed")
         self.filter_completed = page.get_by_test_id("filter_completed")
         self.product_prices = page.get_by_test_id("product-price")
-        # TODO B2/B4 (later): price_slider_max = page.get_by_role("slider").nth(1)
+        self.price_slider_min = page.get_by_role("slider").nth(0)
+        self.price_slider_max = page.get_by_role("slider").nth(1)
+        self.price_slider_bar = page.locator("ngx-slider .ngx-slider-full-bar")
+        self.hammer_category = page.get_by_role("checkbox", name="Hammer", exact=True)
 
     def open(self):
         """Return only after the first product list has arrived.
@@ -45,8 +48,30 @@ class HomePage(BasePage):
         return self
 
     def filter_by_category(self, category_name: str):
-        self.page.get_by_label(category_name).check()
+        self.page.get_by_role("checkbox", name=category_name, exact=True).check()
         return self
+
+    def lower_price_cap(self):
+        """Drag the upper thumb left by a quarter of the whole price track."""
+        self.price_slider_max.scroll_into_view_if_needed()
+        thumb = self.price_slider_max.bounding_box()
+        track = self.price_slider_bar.bounding_box()
+        if thumb is None or track is None:
+            raise RuntimeError("The price slider is not laid out")
+        x, y = thumb["x"] + thumb["width"] / 2, thumb["y"] + thumb["height"] / 2
+        self.page.mouse.move(x, y)
+        self.page.mouse.down()
+        with self.page.expect_response(lambda r: PRODUCT_LIST.search(r.url) is not None):
+            self.page.mouse.move(x - track["width"] / 4, y, steps=10)
+            self.page.mouse.up()
+        return self
+
+    def find_product(self, keyword: str, name: str):
+        """Wait for search rendering before following a product link."""
+        with self.page.expect_response(lambda r: "/products/search" in r.url):
+            self.search(keyword)
+        self.search_completed.wait_for(state="visible")
+        return self.open_product(name)
 
     def product_card(self, name: str):
         # Exact name match: "Pliers" must not match "Combination Pliers".

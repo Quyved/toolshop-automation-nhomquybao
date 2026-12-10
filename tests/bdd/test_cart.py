@@ -15,8 +15,8 @@ scenarios("cart.feature")
 
 
 @given("I am on the home page", target_fixture="home")
-def open_home(page):
-    home = HomePage(page).open()
+def open_home(owned_page):
+    home = HomePage(owned_page).open()
     expect(home.product_names.first).to_be_visible()
     return home
 

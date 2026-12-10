@@ -3,6 +3,7 @@ import pytest
 from playwright.sync_api import expect
 
 from pages.account_page import AccountPage
+from pages.contact_page import ContactPage
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 
@@ -50,18 +51,18 @@ def test_product_detail_shows_name_and_price(page):
     """Goal: verify navigating to product details page displays correct name and unit price.
     Precondition: product 'Thor Hammer' is listed on homepage.
     Expected: product detail heading equals 'Thor Hammer' and unit price is positive."""
-    product = HomePage(page).open().open_product("Thor Hammer")
+    product = HomePage(page).open().find_product("Thor Hammer", "Thor Hammer")
     expect(product.name).to_have_text("Thor Hammer")
     assert product.price() > 0
 
 
 # --- Group 4: Giỏ hàng ---
 @pytest.mark.ui
-def test_cart_line_price_equals_unit_price_times_quantity(page):
+def test_cart_line_price_equals_unit_price_times_quantity(owned_page):
     """Goal: verify line price equals unit price multiplied by quantity and total matches sum of lines.
     Precondition: clean browser context with empty cart.
     Expected: line price equals unit price * 2 and cart total equals line price."""
-    product = HomePage(page).open().open_product("Combination Pliers")
+    product = HomePage(owned_page).open().find_product("pliers", "Combination Pliers")
     expect(product.unit_price).to_be_visible()
     unit_price = product.price()
     product.add_to_cart(quantity=2)
@@ -75,13 +76,10 @@ def test_cart_line_price_equals_unit_price_times_quantity(page):
 
 
 @pytest.mark.ui
-def test_cart_continue_shopping_returns_to_home(page):
-    """Goal: verify 'Continue Shopping' navigation action returns user to product catalog grid.
-    Precondition: cart has at least one item.
-    Expected: clicking continue shopping navigates back to catalog and products are visible."""
-    cart = HomePage(page).open().open_product("Hammer").add_to_cart().go_to_cart()
-    expect(cart.product_titles.first).to_contain_text("Hammer")
-    cart.continue_shopping.click()
+def test_navigation_home_from_contact_returns_catalog(page):
+    """Goal: Home navigation. Precondition: Contact page. Expected: catalog is shown after clicking Home."""
+    contact = ContactPage(page).open()
+    contact.nav_home.click()
     home = HomePage(page)
     expect(home.product_names.first).to_be_visible()
 

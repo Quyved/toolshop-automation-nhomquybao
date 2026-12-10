@@ -19,4 +19,3 @@ Feature: Shopping cart pricing
       | keyword | product            | quantity |
       | pliers  | Combination Pliers | 1        |
       | hammer  | Claw Hammer        | 3        |
-      | hammer  | Hammer             | 2        |

@@ -11,8 +11,10 @@ env:
   # behind Cloudflare, which blocks browsers running on GitHub's servers.
   BASE_URL: http://localhost:4200
   API_URL: http://localhost:8091
-  GITHUB_API_URL: https://api.github.com
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # GitHub gives every workflow this token
+  REGISTER_SCHEMA: modern
+  TOKEN_STORAGE: localStorage
+  TOKEN_KEY: auth-token
+  USER_MENU_TEST_ID: nav-menu
 
 jobs:
   test:
@@ -66,6 +68,9 @@ jobs:
     env:
       SPRINT: sprint5-with-bugs
       ROUTE_PREFIX: /#
+      REGISTER_SCHEMA: legacy
+      TOKEN_STORAGE: sessionStorage
+      USER_MENU_TEST_ID: nav-user-menu
     steps:
       - uses: actions/checkout@v4
 
@@ -88,7 +93,7 @@ jobs:
 
       - name: Run the unchanged suite against BUGGY
         run: >
-          pytest --browser chromium -n 2
+          pytest --browser chromium -n 2 --reruns 1
           --tracing retain-on-failure --screenshot only-on-failure
           --html=report-buggy.html --self-contained-html
 

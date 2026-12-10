@@ -1,0 +1,137 @@
+{
+  "run_id": 47836004390,
+  "url": "https://github.com/Quyved/toolshop-automation-nhomquybao/actions/runs/47836004390",
+  "commit": "cf900bc7b5c4aa9dd9822882b0042e2dff61c721",
+  "pr_url": "https://github.com/Quyved/toolshop-automation-nhomquybao/pull/6",
+  "jobs": [
+    {
+      "id": 146686971515,
+      "name": "regression on BUGGY (expected to fail)",
+      "conclusion": "failure",
+      "artifact_upload": [
+        {
+          "name": "Upload BUGGY evidence",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146686972228,
+      "name": "test (chromium)",
+      "conclusion": "success",
+      "artifact_upload": [
+        {
+          "name": "Upload report and traces",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146686972335,
+      "name": "test (firefox)",
+      "conclusion": "success",
+      "artifact_upload": [
+        {
+          "name": "Upload report and traces",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146686972500,
+      "name": "test (webkit)",
+      "conclusion": "success",
+      "artifact_upload": [
+        {
+          "name": "Upload report and traces",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16067940770,
+      "name": "report-buggy",
+      "size_in_bytes": 70854864,
+      "url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16067940770",
+      "archive_download_url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16067940770/zip",
+      "expired": false,
+      "created_at": "2026-12-07T14:00:06Z",
+      "expires_at": "2026-12-14T14:00:03Z",
+      "updated_at": "2026-12-07T14:00:06Z",
+      "digest": "sha256:a7644ad3d775d7433dceb776527fd96af6cd99b015257885b30b109eb0af7b1c",
+      "workflow_run": {
+        "id": 47836004390,
+        "repository_id": 1453995934,
+        "head_repository_id": 1453995934,
+        "head_branch": "feature/complete-project-requirements",
+        "head_sha": "cf900bc7b5c4aa9dd9822882b0042e2dff61c721"
+      }
+    },
+    {
+      "id": 16067487094,
+      "name": "report-webkit",
+      "size_in_bytes": 9929,
+      "url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16067487094",
+      "archive_download_url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16067487094/zip",
+      "expired": false,
+      "created_at": "2026-12-07T14:01:08Z",
+      "expires_at": "2026-12-14T14:01:07Z",
+      "updated_at": "2026-12-07T14:01:08Z",
+      "digest": "sha256:43058cbae50b5ae61f48021202dbdb2ff00f1c2a85b3611a0621017d45a2eb88",
+      "workflow_run": {
+        "id": 47836004390,
+        "repository_id": 1453995934,
+        "head_repository_id": 1453995934,
+        "head_branch": "feature/complete-project-requirements",
+        "head_sha": "cf900bc7b5c4aa9dd9822882b0042e2dff61c721"
+      }
+    },
+    {
+      "id": 16067441126,
+      "name": "report-chromium",
+      "size_in_bytes": 9967,
+      "url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16067441126",
+      "archive_download_url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16067441126/zip",
+      "expired": false,
+      "created_at": "2026-12-07T13:57:35Z",
+      "expires_at": "2026-12-14T13:57:34Z",
+      "updated_at": "2026-12-07T13:57:35Z",
+      "digest": "sha256:3c0abf35f9ca8ee295c9118a497082810323fa55a87a0bd866d964feffed988d",
+      "workflow_run": {
+        "id": 47836004390,
+        "repository_id": 1453995934,
+        "head_repository_id": 1453995934,
+        "head_branch": "feature/complete-project-requirements",
+        "head_sha": "cf900bc7b5c4aa9dd9822882b0042e2dff61c721"
+      }
+    },
+    {
+      "id": 16066112709,
+      "name": "report-firefox",
+      "size_in_bytes": 9937,
+      "url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16066112709",
+      "archive_download_url": "https://api.github.com/repos/Quyved/toolshop-automation-nhomquybao/actions/artifacts/16066112709/zip",
+      "expired": false,
+      "created_at": "2026-12-07T13:57:48Z",
+      "expires_at": "2026-12-14T13:57:48Z",
+      "updated_at": "2026-12-07T13:57:48Z",
+      "digest": "sha256:07685cc2afbabbed33962fe9e6573760758829103fab2fb9cb320af3d912ce98",
+      "workflow_run": {
+        "id": 47836004390,
+        "repository_id": 1453995934,
+        "head_repository_id": 1453995934,
+        "head_branch": "feature/complete-project-requirements",
+        "head_sha": "cf900bc7b5c4aa9dd9822882b0042e2dff61c721"
+      }
+    }
+  ],
+  "summaries": {
+    "chromium": "37 passed in 22.44s",
+    "firefox": "37 passed in 44.65s",
+    "webkit": "2026-12-07T14:01:07.6243645Z ============================= 37 passed in 35.65s ==============================",
+    "buggy": "2026-12-07T14:00:03.3643629Z ============= 15 failed, 22 passed, 15 rerun in 141.80s (0:02:21) =============="
+  },
+  "buggy_environment_difference": "Docker BUGGY footer has no GitHub link; popup case is an environment/version difference, not an additional product defect."
+}

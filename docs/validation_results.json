@@ -1,0 +1,34 @@
+{
+  "prod-chromium": {
+    "tests": "37",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "219.082",
+    "timestamp": "2026-12-07T16:11:22.459267+07:00"
+  },
+  "prod-webkit": {
+    "tests": "37",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "218.901",
+    "timestamp": "2026-12-07T16:11:22.574938+07:00"
+  },
+  "buggy-chromium": {
+    "tests": "37",
+    "failures": "14",
+    "errors": "0",
+    "skipped": "0",
+    "time": "216.016",
+    "timestamp": "2026-12-07T16:11:22.666083+07:00"
+  },
+  "smoke-chromium": {
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "20.825",
+    "timestamp": "2026-12-07T16:16:48.037504+07:00"
+  }
+}

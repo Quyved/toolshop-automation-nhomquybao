@@ -25,11 +25,11 @@ def test_search_keyword_pliers_shows_matching_products(page):
 
 @pytest.mark.smoke
 @pytest.mark.ui
-def test_cart_add_claw_hammer_quantity_three_updates_badge(page):
+def test_cart_add_claw_hammer_quantity_three_updates_badge(owned_page):
     """Goal: verify adding 3 units of 'Claw Hammer' updates the header cart badge.
     Precondition: product 'Claw Hammer' is listed on the home page.
     Expected: cart added toast appears and the cart badge shows '3'."""
-    product = HomePage(page).open().open_product("Claw Hammer")
+    product = HomePage(owned_page).open().find_product("hammer", "Claw Hammer")
     expect(product.name).to_have_text("Claw Hammer")
     product.add_to_cart(quantity=3)
     expect(product.toast).to_contain_text("Product added to shopping cart")

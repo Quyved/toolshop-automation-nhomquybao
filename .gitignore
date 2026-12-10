@@ -8,3 +8,9 @@ report*.html
 .env
 .vscode/mcp.json
 bao_docs/
+reports/
+.auth/
+.env.*.local
+*.egg-info/
+.coverage
+htmlcov/
