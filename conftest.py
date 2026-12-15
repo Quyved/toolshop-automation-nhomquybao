@@ -44,6 +44,16 @@ def api_url():
     return _require_env("API_URL")
 
 
+@pytest.fixture(scope="session")
+def github_url_pattern():
+    # Đọc mẫu URL mong đợi từ cấu hình để kiểm tra tab GitHub, không viết cứng trong test.
+    value = _require_env("GITHUB_URL_PATTERN")
+    try:
+        return re.compile(value)
+    except re.error as error:
+        raise pytest.UsageError("GITHUB_URL_PATTERN must be a valid regular expression") from error
+
+
 @pytest.fixture(scope="session", autouse=True)
 def configure_playwright(playwright: Playwright):
     playwright.selectors.set_test_id_attribute("data-test")

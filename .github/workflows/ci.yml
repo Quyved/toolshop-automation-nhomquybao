@@ -11,6 +11,7 @@ env:
   # behind Cloudflare, which blocks browsers running on GitHub's servers.
   BASE_URL: http://localhost:4200
   API_URL: http://localhost:8091
+  GITHUB_URL_PATTERN: 'https://github\.com/[^/]+/practice-software-testing/?$'
   REGISTER_SCHEMA: modern
   TOKEN_STORAGE: localStorage
   TOKEN_KEY: auth-token
