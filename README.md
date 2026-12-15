@@ -61,11 +61,14 @@ $trace = Get-ChildItem .\test-results -Recurse -Filter trace.zip | Sort-Object L
 |---|---|---|
 | BASE_URL | https://practicesoftwaretesting.com | https://with-bugs.practicesoftwaretesting.com |
 | API_URL | https://api.practicesoftwaretesting.com | https://api-with-bugs.practicesoftwaretesting.com |
+| GITHUB_URL_PATTERN | Mẫu URL GitHub trong `.env.example` | Cùng mẫu như PROD |
 | ROUTE_PREFIX | rỗng | /# |
 | REGISTER_SCHEMA | modern | legacy |
 | TOKEN_STORAGE | localStorage | sessionStorage |
 | TOKEN_KEY | auth-token | auth-token |
 | USER_MENU_TEST_ID | nav-menu | nav-user-menu |
+
+`GITHUB_URL_PATTERN` là biểu thức chính quy kiểm tra URL tab GitHub; được nạp từ file môi trường khi chạy local và khai báo trong CI. Nếu đã có `.env` cũ, bổ sung biến này từ `.env.example`.
 
 Không chọn môi trường bằng cách sửa assertion. Schema đăng ký, routing, storage và tên test id menu là khác biệt kỹ thuật được xử lý qua cấu hình. Suite không dùng `/carts` API vì BUGGY không có endpoint này; kiểm thử giỏ qua UI vẫn chạy ở cả hai môi trường.
 

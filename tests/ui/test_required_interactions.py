@@ -1,5 +1,3 @@
-import re
-
 import pytest
 from playwright.sync_api import expect
 
@@ -36,14 +34,14 @@ def test_contact_upload_empty_text_file_sends_message(logged_in_page, empty_atta
     assert any(response.ok for response in uploads), "No successful attachment upload request was sent"
 
 
-def test_footer_github_link_opens_separate_tab(page):
+def test_footer_github_link_opens_separate_tab(page, github_url_pattern):
     """Goal: new tab. Precondition: catalog loaded. Expected: GitHub tab opens and original page stays usable."""
     home = HomePage(page).open()
     footer = FooterComponent(page)
     expect(footer.github_link).to_be_visible()
     popup = footer.open_github()
     try:
-        expect(popup).to_have_url(re.compile(r"https://github\.com/[^/]+/practice-software-testing/?$"))
+        expect(popup).to_have_url(github_url_pattern)
         expect(home.search_box).to_be_editable()
     finally:
         popup.close()
